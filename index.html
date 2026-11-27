@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050713">
+<meta name="description" content="AI FUTURE — sun'iy intellekt, robotlar, kelajak shaharlari va 2050 texnologiyalarini kashf eting.">
+<title>AI FUTURE — Kelajak olamiga xush kelibsiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.loader,.cursor-glow{display:none!important}.reveal,.reveal-left,.reveal-right,.reveal-scale,.hero__title .word{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__ring"><span></span><span></span><span></span></div>
+    <div class="loader__logo">AI<span>FUTURE</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__percent"><span id="loaderPercent">0</span>% — tizim ishga tushirilmoqda</div>
+  </div>
+</div>
+
+<!-- ============ GLOBAL FX ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="ambient ambient--1"></div>
+<div class="ambient ambient--2"></div>
+<div class="ambient ambient--3"></div>
+
+<!-- ============ SVG ICON LIBRARY ============ -->
+<svg class="svg-defs" aria-hidden="true">
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A2.5 2.5 0 0 0 7 5.5v.3A3.5 3.5 0 0 0 5 9c0 .8.3 1.5.7 2.1A3.5 3.5 0 0 0 6 17.5c0 .3 0 .6.1.9A2.5 2.5 0 0 0 8.5 21c.6 0 1.1-.2 1.5-.6V4.2A2.5 2.5 0 0 0 9.5 3Z"/><path d="M14.5 3A2.5 2.5 0 0 1 17 5.5v.3A3.5 3.5 0 0 1 19 9c0 .8-.3 1.5-.7 2.1A3.5 3.5 0 0 1 18 17.5c0 .3 0 .6-.1.9A2.5 2.5 0 0 1 15.5 21c-.6 0-1.1-.2-1.5-.6V4.2A2.5 2.5 0 0 1 14.5 3Z"/><path d="M5.8 8.5h3M5.8 12h3M6.2 15.5h2.6M15.2 8.5h3M15.2 12h3M15.2 15.5h2.6"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><path d="m11 6-5 10m7-10 5 10M7 18h10M10.4 10.3 7 8.5m6.6 1.8L17 8.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM4 2l.7 1.8L6.5 4.5 4.7 5.2 4 7l-.7-1.8L1.5 4.5l1.8-.7L4 2Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M12 9v.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20 8.4 8.4 0 0 1 8.7 19L3 20l1-4.7A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 4h6M9 14h.01M15 14h.01M9 17h6M2 13v3m20-3v3"/></symbol>
+  <symbol id="i-arm" viewBox="0 0 24 24"><path d="M3 20h6m-3 0V9l5-4 4 3-4 4 5 3-3 5"/><circle cx="14" cy="5" r="2"/><path d="M6 9h4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l7-3v18M11 21V9l9-4v16M2 21h20M7 9h1m-1 4h1m-1 4h1m7-8h1m-1 4h1m-1 4h1"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16H3v-4l2-5h14l2 5v4h-2M5 16h14M5 16a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M5 11h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-6h6v6M12 7v3"/></symbol>
+  <symbol id="i-energy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8m0-14.2-2.8 2.8m-8.6 8.6-2.8 2.8"/></symbol>
+  <symbol id="i-vr" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M8 12c1.5-2 6.5-2 8 0M6 17l-1 3m13-3 1 3"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="m12 8 4 2-4 2-4-2 4-2Zm-4 4v4l4 2 4-2v-4"/></symbol>
+  <symbol id="i-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-space" viewBox="0 0 24 24"><path d="M5 14c-1.5-4 2-8 7-8s8 4 7 8c-.6 2.3-3 3-7 3s-6.4-.7-7-3Z"/><circle cx="9" cy="11" r="1"/><circle cx="14.5" cy="9.5" r="1"/><path d="m18 4 2-2M4 3l1 2m15 13 2 2"/></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 5 10 5 10 10S7 18 7 21m10-18c0 5-10 5-10 10s10 5 10 8"/><path d="M8 7h8M7 12h10M8 17h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-9 18-2.5-7.5L2 11l19-8Z"/><path d="m9.5 13.5 5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="AI FUTURE bosh sahifa">
+      <span class="brand__mark"><i></i><i></i><i></i></span>
+      <span class="brand__text">AI<span>FUTURE</span><small>KELAJAK LABORATORIYASI</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Asosiy navigatsiya">
+      <a href="#home" class="nav-link active">Bosh sahifa</a>
+      <a href="#ai" class="nav-link">Sun'iy intellekt</a>
+      <a href="#robots" class="nav-link">Robotlar</a>
+      <a href="#cities" class="nav-link">Kelajak shaharlari</a>
+      <a href="#tech" class="nav-link">Texnologiyalar</a>
+      <a href="#feedback" class="nav-link">Fikr bildirish</a>
+      <a href="#tech" class="btn btn--small nav-cta">Kashf etish <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menyu ochish" aria-expanded="false">
+      <svg class="icon icon--open"><use href="#i-menu"/></svg>
+      <svg class="icon icon--close"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero__grid"></div>
+  <div class="hero__aurora hero__aurora--a"></div>
+  <div class="hero__aurora hero__aurora--b"></div>
+  <canvas id="particleCanvas" class="hero__particles"></canvas>
+  <div class="hero__line hero__line--1"></div>
+  <div class="hero__line hero__line--2"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <div class="badge hero__badge reveal" data-delay="0">
+        <span class="badge__dot"></span> 2050 VIZIYONI <span class="badge__sep">/</span> AI FUTURE LAB
+      </div>
+
+      <h1 class="hero__title">
+        <span class="word reveal" data-delay="1">KELAJAK</span>
+        <span class="word reveal" data-delay="2">OLAMIGA</span>
+        <span class="word reveal" data-delay="3">XUSH KELIBSIZ</span>
+      </h1>
+
+      <p class="hero__subtitle reveal" data-delay="4">
+        Sun'iy intellekt, robotlar va kelajak texnologiyalarini kashf eting.
+        Ertangi kun bugun boshlanadi.
+      </p>
+
+      <div class="hero__actions reveal" data-delay="5">
+        <a href="#ai" class="btn btn--primary">Kelajakni kashf etish <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#about" class="btn btn--ghost">AI haqida <span class="btn__play">▶</span></a>
+      </div>
+
+      <div class="hero__stats reveal" data-delay="6">
+        <div class="stat"><strong data-count="87" data-suffix="%">0%</strong><span>AI integratsiyasi</span></div>
+        <div class="stat"><strong data-count="24" data-suffix=" mlrd">0</strong><span>$ texnologiya bozori</span></div>
+        <div class="stat"><strong data-count="150" data-suffix="+">0</strong><span>Yangi ixtiro</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal" data-delay="3">
+      <div class="hero__orbit hero__orbit--1"></div>
+      <div class="hero__orbit hero__orbit--2"></div>
+      <div class="hero__visual-glow"></div>
+      <div class="hero__frame">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=85" alt="Futuristic humanoid robot hologram" onerror="this.style.opacity=0">
+        <div class="hero__frame-scan"></div>
+        <div class="hero__frame-corner hero__frame-corner--tl"></div>
+        <div class="hero__frame-corner hero__frame-corner--tr"></div>
+        <div class="hero__frame-corner hero__frame-corner--bl"></div>
+        <div class="hero__frame-corner hero__frame-corner--br"></div>
+        <div class="hero__frame-label"><span class="badge__dot"></span> AI-CORE / ONLINE</div>
+      </div>
+      <div class="float-chip float-chip--1"><svg class="icon"><use href="#i-brain"/></svg><span>Neural tarmoq <b>99.8%</b></span></div>
+      <div class="float-chip float-chip--2"><svg class="icon"><use href="#i-network"/></svg><span>Ma'lumot almashinuvi <b>ACTIVE</b></span></div>
+      <div class="float-chip float-chip--3"><svg class="icon"><use href="#i-eye"/></svg><span>Ko'rish tizimi <b>ON</b></span></div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-down" aria-label="Pastga o'tish">
+    <span>SCROLL</span>
+    <span class="scroll-down__mouse"><i></i></span>
+  </a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>MACHINE LEARNING ✦ NEURAL NETWORKS ✦ ROBOTICS ✦ SMART CITIES ✦ QUANTUM COMPUTING ✦ VIRTUAL REALITY ✦ BIOTECHNOLOGY ✦ SPACE TECH ✦&nbsp;</span>
+    <span>MACHINE LEARNING ✦ NEURAL NETWORKS ✦ ROBOTICS ✦ SMART CITIES ✦ QUANTUM COMPUTING ✦ VIRTUAL REALITY ✦ BIOTECHNOLOGY ✦ SPACE TECH ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT / INTRO ============ -->
+<section class="section about" id="about">
+  <div class="container about__grid">
+    <div class="about__text reveal-left">
+      <span class="eyebrow"><i></i> BIZ HAQIMIZDA</span>
+      <h2 class="section-title">Texnologiya — bu <span class="gradient-text">inson imkoniyatining</span> davomidir</h2>
+      <p class="lead">AI FUTURE — kelajak texnologiyalarini oddiy tushunchalar bilan bog'laydigan eksperimental laboratoriya. Biz sun'iy intellekt, robotika va aqlli shaharlarning bugungi holatini va ertangi ko'rinishini o'rganamiz.</p>
+      <div class="about__features">
+        <div class="about-feature"><span>01</span><div><b>Texnologiyani tushunish</b><p>Murakkab tizimlarni sodda va ravon tilda tushuntiramiz.</p></div></div>
+        <div class="about-feature"><span>02</span><div><b>Kelajakni ko'rish</b><p>Yangi g'oyalar va ularning insoniyatga ta'sirini tadqiq qilamiz.</p></div></div>
+        <div class="about-feature"><span>03</span><div><b>Inson markazda</b><p>Har bir innovatsiya inson hayotini yaxshilash uchun xizmat qiladi.</p></div></div>
+      </div>
+    </div>
+    <div class="about__visual reveal-right">
+      <div class="about__img-wrap"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Electronic circuit board close up" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="about__glass-card">
+        <div class="about__glass-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+        <div><b>Yangi davr boshlandi</b><span>Sun'iy intellekt — bu shunchaki vosita emas, u yangi hamkor.</span></div>
+      </div>
+      <div class="about__ring"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI SECTION ============ -->
+<section class="section ai-section" id="ai">
+  <div class="section-glow section-glow--violet"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><i></i> SUN'IY INTELLEKT</span>
+        <h2 class="section-title">Aqlning <span class="gradient-text">yangi shakli</span></h2>
+      </div>
+      <p class="section-head__desc">Sun'iy intellektning asosiy yo'nalishlari — ma'lumotni o'rganishdan tortib, ijodiy fikrlashgacha. Har bir kartani bosing va ular bilan tanishing.</p>
+    </div>
+
+    <div class="ai-grid">
+      <article class="ai-card tilt reveal" data-delay="0" style="--accent:#38bdf8;--delay:.05s">
+        <div class="ai-card__img"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80" alt="Machine learning code" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="ai-card__body">
+          <div class="card-icon"><svg class="icon"><use href="#i-brain"/></svg></div>
+          <span class="card-index">01 / ML</span>
+          <h3>Machine Learning</h3>
+          <p>Mashina o'rganish — tizimlarning ma'lumotlardan o'z-o'zini o'rganib, kelajakni bashorat qilish san'ati.</p>
+          <div class="card-tags"><span>Bashorat</span><span>Ma'lumotlar</span></div>
+          <button class="card-link" type="button" data-info="Mashina o'rganish algoritmlari millionlab misollar asosida naqshlarni topadi va yangi vaziyatlarda qaror qabul qiladi.">Batafsil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="ai-card tilt reveal" data-delay="1" style="--accent:#a855f7;--delay:.12s">
+        <div class="ai-card__img"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Neural network data stream" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="ai-card__body">
+          <div class="card-icon"><svg class="icon"><use href="#i-network"/></svg></div>
+          <span class="card-index">02 / NN</span>
+          <h3>Neural Networks</h3>
+          <p>Neyron tarmoqlar — inson miyasidan ilhomlangan, murakkab bog'lanishlar orqali fikrlaydigan tizimlar.</p>
+          <div class="card-tags"><span>Chuqur o'rganish</span><span>Transformers</span></div>
+          <button class="card-link" type="button" data-info="Sun'iy neyronlar qatlamlarga bo'linib, har bir qavat ma'lumotning yangi darajasini o'rganadi. Bu tizimlar tasnirov, nutq va matnni tushunadi.">Batafsil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="ai-card tilt reveal" data-delay="2" style="--accent:#f472b6;--delay:.19s">
+        <div class="ai-card__img"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="Generative AI abstract visualization" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="ai-card__body">
+          <div class="card-icon"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+          <span class="card-index">03 / GEN AI</span>
+          <h3>Generative AI</h3>
+          <p>Generativ intellekt — matn, tasvir, musiqa va video yaratadigan ijodiy sun'iy ong.</p>
+          <div class="card-tags"><span>Ijod</span><span>Kontent</span></div>
+          <button class="card-link" type="button" data-info="Generativ modellar o'rganilgan naqshlar asosida butunlay yangi kontent yaratadi: rasmlar, she'rlar, kod va hattoki musiqa.">Batafsil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="ai-card tilt reveal" data-delay="3" style="--accent:#22d3ee;--delay:.26s">
+        <div class="ai-card__img"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Computer vision and analytics" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="ai-card__body">
+          <div class="card-icon"><svg class="icon"><use href="#i-eye"/></svg></div>
+          <span class="card-index">04 / CV</span>
+          <h3>Computer Vision</h3>
+          <p>Kompyuter ko'rishi — mashinalarga tasvirlarni ko'rib, tushunib va tahlil qilish imkonini beradi.</p>
+          <div class="card-tags"><span>Tanib olish</span><span>Tahlil</span></div>
+          <button class="card-link" type="button" data-info="Kompyuter ko'rishi kameralar va sensorlar yordamida obyektlarni aniqlaydi, yuzlarni tanib oladi va tibbiy tasvirlarni tahlil qiladi.">Batafsil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+
+      <article class="ai-card tilt reveal" data-delay="4" style="--accent:#60a5fa;--delay:.33s">
+        <div class="ai-card__img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="AI assistant working with technology" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="ai-card__body">
+          <div class="card-icon"><svg class="icon"><use href="#i-chat"/></svg></div>
+          <span class="card-index">05 / ASSISTANT</span>
+          <h3>AI Assistants</h3>
+          <p>AI yordamchilar — savollarga javob beradigan, vazifalarni bajaradigan raqamli hamrohlar.</p>
+          <div class="card-tags"><span>Nutq</span><span>Avtomatika</span></div>
+          <button class="card-link" type="button" data-info="Zamonaviy AI yordamchilar tabiiy tilda gaplashadi, kun tartibini boshqaradi, tarjima qiladi va murakkab vazifalarni bosqichlarga ajratadi.">Batafsil <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROBOTS ============ -->
+<section class="section robots" id="robots">
+  <div class="section-glow section-glow--blue"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><i></i> ROBOTLAR OLAMI</span>
+        <h2 class="section-title">Metall, <span class="gradient-text">aql va harakat</span></h2>
+      </div>
+      <p class="section-head__desc">Robotlar zavodlardan uyga, operatsion xonalardan kosmosgacha kirdi. Ularning dunyosi bilan yaqindan tanishing.</p>
+    </div>
+
+    <div class="robot-showcase reveal">
+      <div class="robot-showcase__main">
+        <img id="robotMainImg" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1400&q=85" alt="Humanoid robot" onerror="this.style.opacity=0">
+        <div class="robot-showcase__shade"></div>
+        <div class="robot-showcase__content">
+          <span class="robot-showcase__tag" id="robotTag">01 — HUMANOID</span>
+          <h3 id="robotTitle">Inson shaklidagi robotlar</h3>
+          <p id="robotDesc">Inson harakatlarini takrorlaydigan, yuz ifodalarini tushunadigan va murakkab vazifalarni bajaradigan yangi avlod robotlari.</p>
+          <button class="btn btn--primary btn--small" type="button">Ma'lumot olish <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="robot-showcase__counter"><b id="robotCounter">01</b><span>/ 04</span></div>
+      </div>
+      <div class="robot-tabs">
+        <button class="robot-tab active" type="button" data-title="Inson shaklidagi robotlar" data-tag="01 — HUMANOID" data-desc="Inson harakatlarini takrorlaydigan, yuz ifodalarini tushunadigan va murakkab vazifalarni bajaradigan yangi avlod robotlari." data-img="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1400&q=85">
+          <span class="robot-tab__icon"><svg class="icon"><use href="#i-robot"/></svg></span><span><b>Humanoid robotlar</b><small>Odamga o'xshash harakat va muloqot</small></span><span class="robot-tab__num">01</span>
+        </button>
+        <button class="robot-tab" type="button" data-title="Sanoat robotlari" data-tag="02 — INDUSTRIAL" data-desc="Zavodlarda 24 soat ishlaydigan, yuqori aniqlikdagi mexanik qo'llar ishlab chiqarish tezligini bir necha barobar oshiradi." data-img="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=1400&q=85">
+          <span class="robot-tab__icon"><svg class="icon"><use href="#i-arm"/></svg></span><span><b>Sanoat robotlari</b><small>Aniqlik, tezlik va chidamlilik</small></span><span class="robot-tab__num">02</span>
+        </button>
+        <button class="robot-tab" type="button" data-title="Xizmat ko'rsatuvchi robotlar" data-tag="03 — SERVICE" data-desc="Mehmonxonalar, do'konlar va shifoxonalarda odamlarga yordam beruvchi do'stona robot yordamchilar." data-img="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1400&q=85">
+          <span class="robot-tab__icon"><svg class="icon"><use href="#i-sparkle"/></svg></span><span><b>Xizmat robotlari</b><small>Kundalik hayotda yordamchi</small></span><span class="robot-tab__num">03</span>
+        </button>
+        <button class="robot-tab" type="button" data-title="Aqlli yordamchilar" data-tag="04 — SMART ASSISTANT" data-desc="Ovoz va sun'iy intellekt yordamida uyingizni boshqaradigan, savollarga javob beradigan raqamli yordamchilar." data-img="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85">
+          <span class="robot-tab__icon"><svg class="icon"><use href="#i-chat"/></svg></span><span><b>Aqlli yordamchilar</b><small>Raqamli do'stingiz har doim yoningizda</small></span><span class="robot-tab__num">04</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="robot-stats reveal">
+      <div class="robot-stat"><svg class="icon"><use href="#i-arm"/></svg><b>4.2M</b><span>Faol sanoat robotlari</span></div>
+      <div class="robot-stat"><svg class="icon"><use href="#i-brain"/></svg><b>+38%</b><span>Yillik o'sish sur'ati</span></div>
+      <div class="robot-stat"><svg class="icon"><use href="#i-robot"/></svg><b>1:12</b><span>Inson-robot nisbati</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SMART CITIES / PARALLAX ============ -->
+<section class="cities" id="cities">
+  <div class="cities__bg" data-parallax="0.22"></div>
+  <div class="cities__overlay"></div>
+  <div class="cities__grid-overlay"></div>
+  <div class="container cities__inner">
+    <div class="section-head section-head--light reveal">
+      <div>
+        <span class="eyebrow"><i></i> KELAJAK SHAHARLARI</span>
+        <h2 class="section-title">Yashaydigan <span class="gradient-text">aqlli shahar</span></h2>
+      </div>
+      <p class="section-head__desc">Binolar fikrlaydi, yo'llar o'zini boshqaradi, energiya tabiatdan olinadi. 2050 shahri — inson va texnologiya uyg'unligi.</p>
+    </div>
+
+    <div class="city-features">
+      <article class="city-card reveal-scale" style="--delay:.05s"><span class="city-card__icon"><svg class="icon"><use href="#i-building"/></svg></span><span class="city-card__num">01</span><h3>Aqlli binolar</h3><p>O'z haroratini, yorug'ligini va energiya sarfini o'zi boshqaradigan binolar.</p><span class="city-card__line"></span></article>
+      <article class="city-card reveal-scale" style="--delay:.13s"><span class="city-card__icon"><svg class="icon"><use href="#i-car"/></svg></span><span class="city-card__num">02</span><h3>Kelajak transporti</h3><p>Haydovchisiz avtomobillar, havodagi yo'nalishlar va zamonaviy metro tizimlari.</p><span class="city-card__line"></span></article>
+      <article class="city-card reveal-scale" style="--delay:.21s"><span class="city-card__icon"><svg class="icon"><use href="#i-home"/></svg></span><span class="city-card__num">03</span><h3>Aqlli uylar</h3><p>Siz uyg'onishdan oldin choy tayyorlaydigan, xavfsizlikni ta'minlaydigan uylar.</p><span class="city-card__line"></span></article>
+      <article class="city-card reveal-scale" style="--delay:.29s"><span class="city-card__icon"><svg class="icon"><use href="#i-energy"/></svg></span><span class="city-card__num">04</span><h3>Qayta tiklanuvchi energiya</h3><p>Quyosh, shamol va vodorod — shaharning toza energiya manbalari.</p><span class="city-card__line"></span></article>
+      <article class="city-card reveal-scale" style="--delay:.37s"><span class="city-card__icon"><svg class="icon"><use href="#i-network"/></svg></span><span class="city-card__num">05</span><h3>Aqlli infratuzilma</h3><p>Har bir ko'cha, ko'prik va tarmoq real vaqtda ma'lumot almashadi.</p><span class="city-card__line"></span></article>
+    </div>
+
+    <div class="city-metrics reveal">
+      <div><strong data-count="92" data-suffix="%">0%</strong><span>Energiya samaradorligi</span></div>
+      <div><strong data-count="60" data-suffix="%">0%</strong><span>Kamaytirilgan chiqindilar</span></div>
+      <div><strong data-count="15" data-suffix="M">0</strong><span>Aqlli qurilmalar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNOLOGIES ============ -->
+<section class="section tech" id="tech">
+  <div class="section-glow section-glow--cyan"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><i></i> TEXNOLOGIYALAR</span>
+        <h2 class="section-title">Ertangi kunning <span class="gradient-text">texnologiyalari</span></h2>
+      </div>
+      <p class="section-head__desc">Qidiruv va filtr yordamida sizni qiziqtirgan sohani toping. Har bir karta o'ziga xos animatsiyaga ega.</p>
+    </div>
+
+    <div class="tech-toolbar reveal">
+      <label class="search-box">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" id="techSearch" placeholder="Texnologiyani qidirish... (masalan: VR, kosmos)" aria-label="Texnologiyalarni qidirish">
+        <span class="search-box__shortcut">QIDIRUV</span>
+      </label>
+      <div class="filters" id="techFilters" role="group" aria-label="Texnologiya kategoriyalari">
+        <button class="filter active" type="button" data-filter="all">Hammasi</button>
+        <button class="filter" type="button" data-filter="reality">Reallik</button>
+        <button class="filter" type="button" data-filter="compute">Hisoblash</button>
+        <button class="filter" type="button" data-filter="space">Kosmos</button>
+        <button class="filter" type="button" data-filter="bio">Biologiya</button>
+        <button class="filter" type="button" data-filter="robotika">Robotika</button>
+      </div>
+    </div>
+
+    <div class="tech-grid" id="techGrid">
+      <article class="tech-card tech-card--zoom reveal" data-category="reality" style="--accent:#a855f7;--delay:.04s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&w=800&q=80" alt="Virtual reality headset" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-vr"/></svg></span><span class="tech-card__cat">VIRTUAL REALITY</span><h3>Virtual reallik</h3><p>To'liq raqamli dunyoga cho'mish, o'yin, ta'lim va dizayn uchun yangi imkoniyatlar.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="tech-card tech-card--rotate reveal" data-category="reality" style="--accent:#38bdf8;--delay:.1s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80" alt="Augmented reality technology" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-ar"/></svg></span><span class="tech-card__cat">AUGMENTED REALITY</span><h3>Augmented reallik</h3><p>Raqamli ma'lumotlarni haqiqiy dunyoga qo'yib, ko'rish tajribasini boyitish.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="tech-card tech-card--shine reveal" data-category="compute" style="--accent:#22d3ee;--delay:.16s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="Quantum computing abstract" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-quantum"/></svg></span><span class="tech-card__cat">QUANTUM COMPUTING</span><h3>Kvant hisoblash</h3><p>Oddiy kompyuterlar hal qila olmaydigan vazifalarni soniyalar ichida yechish qudrati.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="tech-card tech-card--lift reveal" data-category="space" style="--accent:#818cf8;--delay:.22s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80" alt="Earth from space" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-space"/></svg></span><span class="tech-card__cat">SPACE TECHNOLOGY</span><h3>Kosmos texnologiyasi</h3><p>Yangi avlod raketalari, sun'iy yo'ldoshlar va boshqa sayyoralarga sayohat.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="tech-card tech-card--frame reveal" data-category="bio" style="--accent:#34d399;--delay:.28s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="Biotechnology laboratory" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-dna"/></svg></span><span class="tech-card__cat">BIOTECHNOLOGY</span><h3>Biotexnologiya</h3><p>Gen muhandisligi, shaxsiy tibbiyot va tabiat bilan uyg'un yangi materiallar.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="tech-card tech-card--pulse reveal" data-category="robotika" style="--accent:#f472b6;--delay:.34s">
+        <div class="tech-card__media"><img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=800&q=80" alt="Industrial robotics arm" loading="lazy" onerror="this.style.opacity=0"></div>
+        <div class="tech-card__content"><span class="tech-card__icon"><svg class="icon"><use href="#i-arm"/></svg></span><span class="tech-card__cat">ROBOTICS</span><h3>Robotika</h3><p>Aqlli mexanizmlar, avtonom tizimlar va inson bilan hamkorlik qiluvchi mashinalar.</p><a href="#feedback" class="tech-card__link">Qiziqarli <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </article>
+    </div>
+    <p class="no-results" id="noResults">Siz qidirgan texnologiya topilmadi. Boshqa so'z bilan sinab ko'ring.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container faq__grid">
+    <div class="faq__intro reveal-left">
+      <span class="eyebrow"><i></i> KO'P BERILADIGAN SAVOLLAR</span>
+      <h2 class="section-title">Bilishni <span class="gradient-text">xohlaysizmi?</span></h2>
+      <p class="lead">Kelajak texnologiyalari haqida eng ko'p so'raladigan savollarga qisqa javoblar to'plami.</p>
+      <div class="faq__deco"><div class="faq__deco-ring"></div><svg class="icon"><use href="#i-sparkle"/></svg></div>
+    </div>
+    <div class="faq__list reveal-right">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Sun'iy intellekt inson o'rnini bosadimi?</span><svg class="icon"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p>Yo'q. AI inson o'rnini bosish uchun emas, balki uning imkoniyatlarini kengaytirish uchun yaratilgan. U takrorlanuvchi vazifalarni o'z zimmasiga oladi, inson esa ijod, empatiya va strategik qarorlarga e'tibor qaratadi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>2050 yilda qanday texnologiyalar ustunlik qiladi?</span><svg class="icon"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p>Sun'iy intellekt, kvant hisoblash, biotexnologiya, aqlli shaharlar va robotika asosiy yo'nalishlar bo'ladi. Ular birgalikda hayot sifatini tubdan o'zgartiradi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Robotlar qayerda ishlatiladi?</span><svg class="icon"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p>Bugungi kunda ular zavodlarda, shifoxonalarda, omborlarda, mehmonxonalarda va hatto kosmosda ishlamoqda. Kelajakda esa uy xo'jaligi va ta'lim sohasida keng tarqaladi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Aqlli shahar nima bilan farq qiladi?</span><svg class="icon"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p>Aqlli shahar ma'lumotlar va sensorlar yordamida o'z resurslarini samarali boshqaradi: transport oqimi, energiya iste'moli, xavfsizlik va ekologiya real vaqtda nazorat qilinadi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span>Bu saytdan qanday foydalanishim mumkin?</span><svg class="icon"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p>Bo'limlar bo'ylab sayohat qiling, texnologiyalarni qidiring, ularni toifalarga ajrating, savollarga javob toping va o'z fikringizni biz bilan ulashing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="section feedback" id="feedback">
+  <div class="section-glow section-glow--pink"></div>
+  <div class="container feedback__grid">
+    <div class="feedback__intro reveal-left">
+      <span class="eyebrow"><i></i> FIKR BILDIRISH</span>
+      <h2 class="section-title">Sizning fikringiz <span class="gradient-text">kelajakni yaratiadi</span></h2>
+      <p class="lead">Qaysi texnologiya sizni eng ko'p qiziqtiradi? Bizga yozing — birgalikda kelajakni muhokama qilamiz.</p>
+      <div class="feedback__points">
+        <div><svg class="icon"><use href="#i-chat"/></svg><span>Fikr va takliflar</span></div>
+        <div><svg class="icon"><use href="#i-sparkle"/></svg><span>Yangi g'oyalar</span></div>
+        <div><svg class="icon"><use href="#i-network"/></svg><span>Hamkorlik</span></div>
+      </div>
+    </div>
+    <form class="feedback__form reveal-right" id="feedbackForm" novalidate>
+      <div class="form-row">
+        <label class="field"><span>Ismingiz</span><input type="text" name="name" placeholder="Masalan: Aziz" required></label>
+        <label class="field"><span>Email manzili</span><input type="email" name="email" placeholder="aziz@example.com" required></label>
+      </div>
+      <label class="field"><span>Mavzu</span>
+        <select name="topic" required>
+          <option value="">Tanlang...</option>
+          <option value="ai">Sun'iy intellekt</option>
+          <option value="robots">Robotlar</option>
+          <option value="cities">Kelajak shaharlari</option>
+          <option value="tech">Texnologiyalar</option>
+          <option value="other">Boshqa</option>
+        </select>
+      </label>
+      <label class="field"><span>Xabaringiz</span><textarea name="message" rows="5" placeholder="Fikringizni yozing..." required></textarea></label>
+      <button class="btn btn--primary btn--full" type="submit">Xabarni yuborish <svg class="icon"><use href="#i-send"/></svg></button>
+      <p class="form-status" id="formStatus" role="status"></p>
+      <p class="form-note">✦ Fikringiz to'g'ridan-to'g'ri AI FUTURE Telegram kanaliga yuboriladi.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a href="#home" class="brand"><span class="brand__mark"><i></i><i></i><i></i></span><span class="brand__text">AI<span>FUTURE</span><small>KELAJAK LABORATORIYASI</small></span></a>
+      <p>Kelajak texnologiyalarini kashf qilish uchun yaratilgan raqamli laboratoriya. 2050 — bugun boshlanadi.</p>
+      <div class="footer__socials">
+        <a href="#" aria-label="X"><span>X</span></a>
+        <a href="#" aria-label="Telegram">✈</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+    <div class="footer__col"><h4>Bo'limlar</h4><a href="#about">Biz haqimizda</a><a href="#ai">Sun'iy intellekt</a><a href="#robots">Robotlar</a><a href="#cities">Kelajak shaharlari</a><a href="#tech">Texnologiyalar</a></div>
+    <div class="footer__col"><h4>Mavzular</h4><a href="#tech">Virtual reallik</a><a href="#tech">Kvant hisoblash</a><a href="#tech">Biotexnologiya</a><a href="#tech">Kosmos</a><a href="#faq">Savol-javob</a></div>
+    <div class="footer__news">
+      <h4>Yangiliklarga obuna bo'ling</h4>
+      <p>Yangi tadqiqot va kashfiyotlardan birinchi bo'lib xabardor bo'ling.</p>
+      <form class="newsletter" id="newsletterForm"><input type="email" placeholder="Email manzilingiz" aria-label="Email manzili" required><button type="submit" aria-label="Obuna bo'lish"><svg class="icon"><use href="#i-arrow"/></svg></button></form>
+      <small id="newsletterStatus"></small>
+    </div>
+  </div>
+  <div class="container footer__bottom"><span>© 2050 AI FUTURE. Barcha huquqlar himoyalangan.</span><span>Kelajakni birgalikda quramiz <i>✦</i></span></div>
+</footer>
+
+<!-- ============ INFO MODAL ============ -->
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-close-modal aria-label="Yopish"><svg class="icon"><use href="#i-close"/></svg></button>
+    <span class="eyebrow"><i></i> MA'LUMOT</span>
+    <h3 id="modalTitle">Sun'iy intellekt</h3>
+    <p id="modalText"></p>
+    <button class="btn btn--primary btn--small" type="button" data-close-modal>Tushunarli <svg class="icon"><use href="#i-arrow"/></svg></button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
